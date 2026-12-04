@@ -4,68 +4,339 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bir Zamanlar...</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+
 <style>
-* { box-sizing: border-box; }
-body {
+* {
+  box-sizing: border-box;
   margin: 0;
-  background: #171717;
-  color: #eee8df;
-  font-family: Georgia, serif;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #090807;
+  color: #e8ded4;
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+}
+
+body::before,
+body::after {
+  position: fixed;
+  top: 0;
+  z-index: -1;
+  font-size: 100px;
+  opacity: .12;
+  filter: grayscale(1);
+  pointer-events: none;
+}
+
+body::before {
+  content: "🦢";
+  left: -25px;
+  top: 30%;
+  transform: rotate(-15deg);
+}
+
+body::after {
+  content: "🦢";
+  right: -25px;
+  top: 55%;
+  transform: scaleX(-1) rotate(-15deg);
+}
+
+.page {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 35px;
+  position: relative;
+}
+
+header {
+  min-height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #40302b;
+}
+
+.logo {
+  font-family: 'Great Vibes', cursive;
+  font-size: 30px;
+  color: #eee2d8;
+}
+
+nav a {
+  color: #cfc1b5;
+  text-decoration: none;
+  margin-left: 25px;
+  font-size: 17px;
+}
+
+nav a:hover {
+  color: #a52d35;
+}
+
+.hero {
+  text-align: center;
+  padding: 115px 15px 100px;
+  position: relative;
+}
+
+.eyebrow {
+  letter-spacing: 5px;
+  font-size: 14px;
+  color: #b99d91;
+}
+
+.hero h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(55px, 9vw, 105px);
+  font-weight: normal;
+  margin: 20px 0;
+  color: #eee1d7;
+}
+
+.hero p {
+  font-size: 22px;
+  font-style: italic;
+  color: #c7b7ac;
+}
+
+.ornament {
+  color: #8c2630;
+  font-size: 25px;
+  margin: 22px 0;
+}
+
+.flower {
+  position: absolute;
+  color: #a52d35;
+  opacity: .55;
+  font-size: 55px;
+  pointer-events: none;
+}
+
+.flower.left {
+  left: 0;
+  top: 45px;
+}
+
+.flower.right {
+  right: 0;
+  bottom: 20px;
+}
+
+section {
+  padding: 65px 0;
   text-align: center;
 }
-header { padding: 85px 20px 55px; }
-h1 { font-size: 42px; font-weight: normal; }
-.subtitle { color: #aaa; font-style: italic; }
-section { padding: 35px 20px; max-width: 900px; margin: auto; }
-h2 { font-weight: normal; letter-spacing: 2px; }
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  font-size: 34px;
+  font-style: italic;
+  font-weight: normal;
+  margin-bottom: 35px;
+}
+
+.section-title::before,
+.section-title::after {
+  content: "";
+  width: 100px;
+  height: 1px;
+  background: #65504a;
+}
+
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 15px;
-  margin-top: 25px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
 }
-.gallery img, video {
+
+.photo,
+.video {
+  min-height: 230px;
+  border: 1px solid #59443d;
+  background: linear-gradient(145deg, #241513, #100d0c);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #bba99e;
+  font-style: italic;
+  overflow: hidden;
+  position: relative;
+}
+
+.photo img,
+.video video {
   width: 100%;
-  border-radius: 4px;
+  height: 100%;
+  min-height: 230px;
+  object-fit: cover;
 }
-.placeholder {
-  border: 1px solid #444;
-  padding: 35px 15px;
-  color: #999;
+
+.video {
+  min-height: 170px;
 }
-footer { padding: 55px 20px; color: #999; }
+
+.video video {
+  min-height: 170px;
+}
+
+.gallery-link {
+  display: inline-block;
+  margin-top: 25px;
+  color: #c9b5a7;
+  font-size: 18px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.letter {
+  max-width: 750px;
+  margin: 0 auto;
+  border: 1px solid #59443d;
+  padding: 55px 25px;
+  background: rgba(40, 17, 17, .25);
+}
+
+.letter-icon {
+  font-size: 35px;
+  color: #a52d35;
+  margin-bottom: 15px;
+}
+
+.letter p {
+  font-size: 21px;
+  font-style: italic;
+}
+
+footer {
+  text-align: center;
+  padding: 65px 15px 45px;
+  color: #b9a69a;
+  font-size: 20px;
+  font-style: italic;
+}
+
+@media(max-width: 700px) {
+  .page {
+    padding: 0 18px;
+  }
+
+  header {
+    flex-direction: column;
+    padding: 20px 0;
+    gap: 15px;
+  }
+
+  nav a {
+    margin: 0 8px;
+    font-size: 15px;
+  }
+
+  .hero {
+    padding: 85px 5px;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .photo {
+    min-height: 160px;
+  }
+
+  .section-title {
+    font-size: 28px;
+    gap: 12px;
+  }
+
+  .section-title::before,
+  .section-title::after {
+    width: 35px;
+  }
+
+  .flower {
+    font-size: 35px;
+  }
+}
 </style>
 </head>
+
 <body>
+<div class="page">
 
 <header>
-  <p>OUR MEMORIES</p>
-  <h1>Bir Zamanlar...</h1>
-  <p class="subtitle">Bazı anılar yalnızca hatırlanmak ister.</p>
+  <div class="logo">Bir Zamanlar...</div>
+  <nav>
+    <a href="#photos">Fotoğraflar</a>
+    <a href="#videos">Videolar</a>
+    <a href="#letter">Mektup</a>
+  </nav>
 </header>
 
-<section>
-  <h2>Fotoğraflar</h2>
-  <div class="gallery" id="photos">
-    <div class="placeholder">Fotoğraflarımız burada olacak.</div>
+<div class="hero">
+  <span class="flower left">❀</span>
+  <span class="flower right">✿</span>
+
+  <div class="eyebrow">ANILAR ARŞİVİ</div>
+  <h1>Bir Zamanlar...</h1>
+  <p>Bazı anılar, yalnızca hatırlanmak ister.</p>
+  <div class="ornament">✦</div>
+</div>
+
+<section id="photos">
+  <h2 class="section-title">Fotoğraflar</h2>
+
+  <div class="gallery" id="photoGallery">
+    <div class="photo">Fotoğraflarımız burada olacak.</div>
+    <div class="photo">Anılarımız...</div>
+    <div class="photo">Birlikte geçen günler...</div>
+    <div class="photo">Hatıralar...</div>
   </div>
+
+  <a class="gallery-link" href="#photos">Tüm Fotoğrafları Gör →</a>
 </section>
 
-<section>
-  <h2>Videolar</h2>
-  <div class="gallery" id="videos">
-    <div class="placeholder">Videolarımız burada olacak.</div>
+<section id="videos">
+  <h2 class="section-title">Videolar</h2>
+
+  <div class="gallery" id="videoGallery">
+    <div class="video">Videolarımız burada olacak.</div>
+    <div class="video">Birlikte yaşanan anlar...</div>
+    <div class="video">Küçük hatıralar...</div>
+    <div class="video">Unutulmayanlar...</div>
   </div>
+
+  <a class="gallery-link" href="#videos">Tüm Videoları Gör →</a>
 </section>
 
-<section>
-  <h2>Son Bir Mektup...</h2>
-  <p class="subtitle">Bu sayfa şimdilik sessiz kalsın.</p>
+<section id="letter">
+  <h2 class="section-title">Son Bir Mektup...</h2>
+
+  <div class="letter">
+    <div class="letter-icon">✉️</div>
+    <p>Bu sayfa şimdilik sessiz kalsın.</p>
+    <div class="ornament">❧</div>
+  </div>
 </section>
 
 <footer>
   Bir zamanlar yaşanmış olanlara...
+  <div class="ornament">✦</div>
 </footer>
 
+</div>
 </body>
 </html>
