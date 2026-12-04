@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bir Zamanlar...</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #171717;
+  color: #eee8df;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+header { padding: 85px 20px 55px; }
+h1 { font-size: 42px; font-weight: normal; }
+.subtitle { color: #aaa; font-style: italic; }
+section { padding: 35px 20px; max-width: 900px; margin: auto; }
+h2 { font-weight: normal; letter-spacing: 2px; }
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 15px;
+  margin-top: 25px;
+}
+.gallery img, video {
+  width: 100%;
+  border-radius: 4px;
+}
+.placeholder {
+  border: 1px solid #444;
+  padding: 35px 15px;
+  color: #999;
+}
+footer { padding: 55px 20px; color: #999; }
+</style>
+</head>
+<body>
+
+<header>
+  <p>OUR MEMORIES</p>
+  <h1>Bir Zamanlar...</h1>
+  <p class="subtitle">Bazı anılar yalnızca hatırlanmak ister.</p>
+</header>
+
+<section>
+  <h2>Fotoğraflar</h2>
+  <div class="gallery" id="photos">
+    <div class="placeholder">Fotoğraflarımız burada olacak.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Videolar</h2>
+  <div class="gallery" id="videos">
+    <div class="placeholder">Videolarımız burada olacak.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Son Bir Mektup...</h2>
+  <p class="subtitle">Bu sayfa şimdilik sessiz kalsın.</p>
+</section>
+
+<footer>
+  Bir zamanlar yaşanmış olanlara...
+</footer>
+
+</body>
+</html>
