@@ -44,7 +44,9 @@
     }
 
     header {
-      padding: 25px 7%;
+      position: relative;
+      z-index: 3;
+      padding: 22px 7%;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -61,7 +63,7 @@
     nav a {
       color: #d8c5b7;
       text-decoration: none;
-      margin-left: 25px;
+      margin-left: 22px;
       font-size: 18px;
     }
 
@@ -69,129 +71,34 @@
       color: var(--gold);
     }
 
-    .hero {
-      min-height: 650px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
+    main, footer {
       position: relative;
-      padding: 80px 20px;
-      background:
-        linear-gradient(#17050688, #17050699),
-        radial-gradient(ellipse at center, #79131c, #200609 70%);
-    }
-
-    .hero::before,
-    .hero::after {
-      content: "🦢";
-      position: absolute;
-      font-size: 100px;
-      opacity: 0.18;
-    }
-
-    .hero::before {
-      left: 5%;
-      top: 20%;
-    }
-
-    .hero::after {
-      right: 5%;
-      bottom: 15%;
-      transform: scaleX(-1);
-    }
-
-    .hero-content {
-      border: 1px solid #c5a17b88;
-      padding: 75px 45px;
-      max-width: 850px;
-      width: 100%;
-      background: #19070866;
-    }
-
-    .eyebrow {
-      letter-spacing: 7px;
-      color: var(--gold);
-      font-size: 15px;
-    }
-
-    h1 {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(65px, 12vw, 125px);
-      font-weight: 400;
-      margin: 25px 0;
-    }
-
-    .hero p {
-      font-size: 23px;
-      font-style: italic;
-      color: #d6c3b7;
-    }
-
-    .ornament {
-      color: var(--gold);
-      font-size: 30px;
-      margin: 25px;
-    }
-
-    section {
-      padding: 90px 7%;
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 45px;
-    }
-
-    .section-heading small {
-      color: var(--gold);
-      letter-spacing: 5px;
-    }
-
-    .section-heading h2 {
-      font-size: 48px;
-      font-weight: 400;
-      font-style: italic;
-      margin-top: 12px;
-    }
-
-    .section-heading .ornament {
-      margin: 10px;
-    }
-
-    .intro {
-      text-align: center;
-      max-width: 700px;
-      margin: 0 auto 55px;
-      font-size: 23px;
-      font-style: italic;
-      line-height: 1.8;
-      color: #cbb9ad;
+      z-index: 1;
     }
 
     .music-section {
-      padding-top: 45px;
-      padding-bottom: 45px;
+      position: relative;
+      z-index: 3;
+      padding: 22px 15px;
       text-align: center;
+      background: #160607;
       border-bottom: 1px solid #ffffff20;
-      background: #160607aa;
     }
 
     .music-section p {
+      margin-bottom: 12px;
       color: #d8c5b7;
-      font-size: 21px;
+      font-size: 20px;
       font-style: italic;
-      margin-bottom: 18px;
     }
 
     .music-button {
       border: 1px solid var(--gold);
       background: transparent;
       color: var(--cream);
-      padding: 12px 28px;
+      padding: 10px 25px;
       font: 20px 'Cormorant Garamond', serif;
       cursor: pointer;
-      transition: background 0.2s, color 0.2s;
     }
 
     .music-button:hover:not(:disabled) {
@@ -200,27 +107,91 @@
     }
 
     .music-button:disabled {
-      opacity: 0.65;
+      opacity: 0.7;
       cursor: default;
     }
 
     .music-status {
-      min-height: 25px;
-      margin-top: 12px;
+      min-height: 20px;
+      margin-top: 8px;
       color: var(--gold);
-      font-size: 17px;
+      font-size: 16px;
     }
 
-    .photo-group {
-      margin-bottom: 45px;
+    .hero {
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 70px 20px;
+      background:
+        linear-gradient(#17050688, #17050699),
+        radial-gradient(ellipse at center, #79131c, #200609 70%);
     }
 
-    .photo-group-title {
+    .hero-content {
+      width: 100%;
+      max-width: 850px;
+      padding: 65px 35px;
+      border: 1px solid #c5a17b88;
+      background: #19070866;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 15px;
+      letter-spacing: 7px;
+    }
+
+    h1 {
+      margin: 25px 0;
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(65px, 12vw, 125px);
+      font-weight: 400;
+    }
+
+    .hero p {
+      color: #d6c3b7;
+      font-size: 23px;
+      font-style: italic;
+    }
+
+    .ornament {
+      margin: 20px;
       color: var(--gold);
       font-size: 30px;
+    }
+
+    section.content-section {
+      padding: 85px 7%;
+    }
+
+    .section-heading {
+      margin-bottom: 45px;
+      text-align: center;
+    }
+
+    .section-heading small {
+      color: var(--gold);
+      letter-spacing: 5px;
+    }
+
+    .section-heading h2 {
+      margin-top: 12px;
+      font-size: 48px;
       font-weight: 400;
       font-style: italic;
-      margin-bottom: 16px;
+    }
+
+    .intro {
+      max-width: 700px;
+      margin: 0 auto 45px;
+      color: #cbb9ad;
+      font-size: 22px;
+      font-style: italic;
+      line-height: 1.7;
+      text-align: center;
     }
 
     .gallery {
@@ -230,119 +201,143 @@
     }
 
     .photo {
-      background: #25090d;
-      border: 1px solid #76504a;
+      aspect-ratio: 1 / 1;
       overflow: hidden;
+      border: 1px solid #76504a;
+      background: #25090d;
       cursor: pointer;
     }
 
     .photo img {
-      width: 100%;
-      height: 260px;
-      object-fit: cover;
       display: block;
-      transition: transform 0.6s;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
     }
 
     .photo:hover img {
-      transform: scale(1.07);
+      transform: scale(1.06);
     }
 
     .video-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 25px;
+      gap: 22px;
     }
 
     .video-card {
-      background: #26090d;
+      padding: 10px;
       border: 1px solid #76504a;
-      padding: 12px;
+      background: #26090d;
     }
 
     .video-card video {
-      width: 100%;
       display: block;
+      width: 100%;
       max-height: 420px;
       background: #090405;
     }
 
-    .video-card p {
-      padding: 15px;
-      text-align: center;
-      font-size: 20px;
-      font-style: italic;
-      color: #d8c5b7;
-      overflow-wrap: anywhere;
-    }
-
     .loading {
-      text-align: center;
-      padding: 40px;
-      font-size: 22px;
-      color: var(--gold);
       grid-column: 1 / -1;
+      padding: 35px;
+      color: var(--gold);
+      font-size: 21px;
+      text-align: center;
     }
 
     .letter-space {
-      min-height: 130px;
+      min-height: 120px;
     }
 
     footer {
       padding: 35px 20px;
-      text-align: center;
       border-top: 1px solid #ffffff20;
       background: #160607;
       color: var(--gold);
       font-size: 21px;
       font-style: italic;
+      text-align: center;
+    }
+
+    /* Kenarlardaki zambak süsleri */
+    .lily {
+      position: fixed;
+      z-index: 2;
+      top: 42%;
+      width: 72px;
+      opacity: 0.42;
+      pointer-events: none;
+      filter: drop-shadow(0 0 8px #c5a17b55);
+    }
+
+    .lily-left {
+      left: 8px;
+    }
+
+    .lily-right {
+      right: 8px;
+      transform: scaleX(-1);
+    }
+
+    .lily svg {
+      display: block;
+      width: 100%;
+      height: auto;
     }
 
     #lightbox {
       position: fixed;
       inset: 0;
-      background: #000e;
-      z-index: 20;
+      z-index: 10;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      background: #000e;
+      cursor: zoom-out;
     }
 
     #lightbox img {
       max-width: 95%;
       max-height: 90vh;
       object-fit: contain;
+      cursor: default;
     }
 
     #lightbox button {
       position: absolute;
-      top: 20px;
+      top: 15px;
       right: 25px;
-      background: none;
       border: 0;
+      background: none;
       color: white;
-      font-size: 40px;
+      font-size: 42px;
       cursor: pointer;
     }
 
     @media (max-width: 750px) {
       header {
         flex-direction: column;
-        gap: 20px;
+        gap: 15px;
       }
 
       nav a {
-        margin: 0 9px;
+        margin: 0 8px;
         font-size: 16px;
       }
 
       .hero {
-        min-height: 500px;
+        min-height: 480px;
       }
 
       .hero-content {
-        padding: 55px 15px;
+        padding: 48px 14px;
+      }
+
+      section.content-section {
+        padding: 65px 5%;
       }
 
       .gallery {
@@ -350,30 +345,70 @@
         gap: 9px;
       }
 
-      .photo img {
-        height: 190px;
-      }
-
       .video-grid {
         grid-template-columns: 1fr;
       }
 
-      section {
-        padding: 70px 5%;
-      }
-
-      .music-section {
-        padding: 40px 5%;
-      }
-
       .section-heading h2 {
         font-size: 38px;
+      }
+
+      .lily {
+        width: 42px;
+        opacity: 0.3;
+      }
+
+      .lily-left {
+        left: 1px;
+      }
+
+      .lily-right {
+        right: 1px;
       }
     }
   </style>
 </head>
 
 <body>
+  <!-- Kenarlardaki zambak çizimleri -->
+  <div class="lily lily-left" aria-hidden="true">
+    <svg viewBox="0 0 100 180" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#eee3d8" stroke="#c5a17b" stroke-width="2">
+        <path d="M50 82 C36 60 39 35 50 14 C61 35 64 60 50 82Z"/>
+        <path d="M47 82 C27 67 12 48 13 30 C32 38 45 57 52 81Z"/>
+        <path d="M53 82 C73 67 88 48 87 30 C68 38 55 57 48 81Z"/>
+        <path d="M49 83 C31 75 18 69 17 55 C34 55 46 66 53 82Z"/>
+        <path d="M51 83 C69 75 82 69 83 55 C66 55 54 66 47 82Z"/>
+      </g>
+      <path d="M50 82 C49 112 52 144 50 174" fill="none" stroke="#c5a17b" stroke-width="3"/>
+      <path d="M50 125 C29 108 20 117 47 137 C51 134 52 130 50 125Z" fill="#57070e" stroke="#c5a17b" stroke-width="2"/>
+      <path d="M51 146 C71 128 81 137 54 157 C50 154 49 150 51 146Z" fill="#57070e" stroke="#c5a17b" stroke-width="2"/>
+      <path d="M47 78 L40 63 M50 78 L50 59 M53 78 L60 63" fill="none" stroke="#c5a17b" stroke-width="2"/>
+      <circle cx="40" cy="62" r="2" fill="#c5a17b"/>
+      <circle cx="50" cy="58" r="2" fill="#c5a17b"/>
+      <circle cx="60" cy="62" r="2" fill="#c5a17b"/>
+    </svg>
+  </div>
+
+  <div class="lily lily-right" aria-hidden="true">
+    <svg viewBox="0 0 100 180" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#eee3d8" stroke="#c5a17b" stroke-width="2">
+        <path d="M50 82 C36 60 39 35 50 14 C61 35 64 60 50 82Z"/>
+        <path d="M47 82 C27 67 12 48 13 30 C32 38 45 57 52 81Z"/>
+        <path d="M53 82 C73 67 88 48 87 30 C68 38 55 57 48 81Z"/>
+        <path d="M49 83 C31 75 18 69 17 55 C34 55 46 66 53 82Z"/>
+        <path d="M51 83 C69 75 82 69 83 55 C66 55 54 66 47 82Z"/>
+      </g>
+      <path d="M50 82 C49 112 52 144 50 174" fill="none" stroke="#c5a17b" stroke-width="3"/>
+      <path d="M50 125 C29 108 20 117 47 137 C51 134 52 130 50 125Z" fill="#57070e" stroke="#c5a17b" stroke-width="2"/>
+      <path d="M51 146 C71 128 81 137 54 157 C50 154 49 150 51 146Z" fill="#57070e" stroke="#c5a17b" stroke-width="2"/>
+      <path d="M47 78 L40 63 M50 78 L50 59 M53 78 L60 63" fill="none" stroke="#c5a17b" stroke-width="2"/>
+      <circle cx="40" cy="62" r="2" fill="#c5a17b"/>
+      <circle cx="50" cy="58" r="2" fill="#c5a17b"/>
+      <circle cx="60" cy="62" r="2" fill="#c5a17b"/>
+    </svg>
+  </div>
+
   <header>
     <div class="logo">Bir Zamanlar...</div>
     <nav>
@@ -382,6 +417,15 @@
       <a href="#letter">Mektup</a>
     </nav>
   </header>
+
+  <div class="music-section">
+    <p>Bu anılara eşlik etsin...</p>
+    <audio id="backgroundMusic" loop preload="none"></audio>
+    <button id="musicButton" class="music-button" type="button" disabled>
+      Müzik hazırlanıyor...
+    </button>
+    <div id="musicStatus" class="music-status" aria-live="polite"></div>
+  </div>
 
   <main>
     <section class="hero">
@@ -393,16 +437,7 @@
       </div>
     </section>
 
-    <section class="music-section" aria-label="Müzik">
-      <p>Bu anılara eşlik etsin...</p>
-      <audio id="backgroundMusic" loop preload="none"></audio>
-      <button id="musicButton" class="music-button" type="button" disabled>
-        Müzik hazırlanıyor...
-      </button>
-      <div id="musicStatus" class="music-status" aria-live="polite"></div>
-    </section>
-
-    <section id="photos">
+    <section id="photos" class="content-section">
       <div class="section-heading">
         <small>UNUTULMAYAN ANLAR</small>
         <h2>Fotoğraflar</h2>
@@ -418,7 +453,7 @@
       </div>
     </section>
 
-    <section id="videos">
+    <section id="videos" class="content-section">
       <div class="section-heading">
         <small>ZAMANIN İÇİNDEN</small>
         <h2>Videolar</h2>
@@ -434,7 +469,7 @@
       </div>
     </section>
 
-    <section id="letter">
+    <section id="letter" class="content-section">
       <div class="section-heading">
         <small>SON SÖZ</small>
         <h2>Mektup</h2>
@@ -444,18 +479,11 @@
     </section>
   </main>
 
-  <footer>
-    Bir zamanlar yaşanmış olanlara...
-    <div class="ornament">🦢</div>
-  </footer>
+  <footer>Bir zamanlar yaşanmış olanlara...</footer>
 
-  <div id="lightbox" onclick="this.style.display='none'">
-    <button
-      type="button"
-      aria-label="Kapat"
-      onclick="event.stopPropagation(); document.getElementById('lightbox').style.display='none'"
-    >×</button>
-    <img id="largeImage" src="" alt="Büyütülmüş fotoğraf">
+  <div id="lightbox" onclick="closeLightbox()">
+    <button type="button" aria-label="Kapat" onclick="event.stopPropagation(); closeLightbox()">×</button>
+    <img id="largeImage" src="" alt="Büyütülmüş fotoğraf" onclick="event.stopPropagation()">
   </div>
 
   <script>
@@ -478,95 +506,67 @@
       return `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${encodedPath}`;
     }
 
-    function showError(container, error) {
-      console.error(error);
-      container.innerHTML = "";
+    function closeLightbox() {
+      document.getElementById("lightbox").style.display = "none";
+    }
 
-      const message = document.createElement("div");
-      message.className = "loading";
-      message.textContent = "Yükleme hatası: " + error.message;
-      container.appendChild(message);
+    function showMessage(container, message) {
+      container.innerHTML = "";
+      const item = document.createElement("div");
+      item.className = "loading";
+      item.textContent = message;
+      container.appendChild(item);
     }
 
     function displayPhotos(files) {
       photoGallery.innerHTML = "";
 
+      files.sort((a, b) => {
+        function folderOrder(path) {
+          if (path.includes("/aile/")) return 0;
+          if (path.includes("/sen/")) return 1;
+          return 2;
+        }
+
+        return folderOrder(a.path) - folderOrder(b.path) ||
+          a.path.localeCompare(b.path, "tr", { numeric: true });
+      });
+
       if (files.length === 0) {
-        photoGallery.innerHTML =
-          '<div class="loading">Fotoğraf bulunamadı. Klasör adını kontrol et.</div>';
+        showMessage(photoGallery, "Fotoğraf bulunamadı. Klasör adlarını kontrol et.");
         return;
       }
 
-      const groups = new Map();
-
       for (const file of files) {
-        const relativePath = file.path.slice("fotoğraflar/".length);
-        const parts = relativePath.split("/");
-        const groupName = parts.length > 1 ? parts[0] : "Diğer";
+        const card = document.createElement("div");
+        card.className = "photo";
 
-        if (!groups.has(groupName)) {
-          groups.set(groupName, []);
-        }
-        groups.get(groupName).push(file);
-      }
+        const img = document.createElement("img");
+        img.src = makeRawUrl(file.path);
+        img.alt = "Bir anı";
+        img.loading = "lazy";
 
-      const sortedGroups = [...groups.entries()].sort(([a], [b]) =>
-        a.localeCompare(b, "tr", { numeric: true })
-      );
+        img.addEventListener("click", () => {
+          document.getElementById("largeImage").src = img.src;
+          document.getElementById("lightbox").style.display = "flex";
+        });
 
-      for (const [groupName, groupFiles] of sortedGroups) {
-        const group = document.createElement("div");
-        group.className = "photo-group";
-
-        const title = document.createElement("h3");
-        title.className = "photo-group-title";
-        title.textContent =
-          groupName === "Diğer"
-            ? groupName
-            : groupName.charAt(0).toLocaleUpperCase("tr-TR") + groupName.slice(1);
-
-        const gallery = document.createElement("div");
-        gallery.className = "gallery";
-
-        groupFiles.sort((a, b) =>
-          a.path.localeCompare(b.path, "tr", { numeric: true })
-        );
-
-        for (const file of groupFiles) {
-          const card = document.createElement("div");
-          card.className = "photo";
-
-          const img = document.createElement("img");
-          img.src = makeRawUrl(file.path);
-          img.alt = "Bir anı";
-          img.loading = "lazy";
-
-          img.addEventListener("click", () => {
-            document.getElementById("largeImage").src = img.src;
-            document.getElementById("lightbox").style.display = "flex";
-          });
-
-          card.appendChild(img);
-          gallery.appendChild(card);
-        }
-
-        group.append(title, gallery);
-        photoGallery.appendChild(group);
+        card.appendChild(img);
+        photoGallery.appendChild(card);
       }
     }
 
     function displayVideos(files) {
       videoGallery.innerHTML = "";
 
-      if (files.length === 0) {
-        videoGallery.innerHTML =
-          '<div class="loading">Henüz video eklenmemiş.</div>';
-        return;
-      }
-
       files.sort((a, b) =>
         a.path.localeCompare(b.path, "tr", { numeric: true })
       );
+
+      if (files.length === 0) {
+        showMessage(videoGallery, "Henüz video eklenmemiş.");
+        return;
+      }
 
       for (const file of files) {
         const card = document.createElement("div");
@@ -578,10 +578,7 @@
         video.preload = "metadata";
         video.playsInline = true;
 
-        const caption = document.createElement("p");
-        caption.textContent = file.path.split("/").pop();
-
-        card.append(video, caption);
+        card.appendChild(video);
         videoGallery.appendChild(card);
       }
     }
@@ -593,7 +590,7 @@
         );
 
         if (!response.ok) {
-          throw new Error("GitHub dosya listesi alınamadı: " + response.status);
+          throw new Error("GitHub dosyaları alınamadı: " + response.status);
         }
 
         const data = await response.json();
@@ -617,8 +614,9 @@
         displayPhotos(photoFiles);
         displayVideos(videoFiles);
 
-        const musicPath = "muzik/arkaplan.mp3";
-        const musicFile = allFiles.find(file => file.path === musicPath);
+        const musicFile = allFiles.find(file =>
+          file.path.toLowerCase() === "muzik/arkaplan.mp3"
+        );
 
         if (musicFile) {
           music.src = makeRawUrl(musicFile.path);
@@ -629,11 +627,12 @@
           musicButton.disabled = true;
           musicButton.textContent = "Müzik dosyası bulunamadı";
           musicStatus.textContent =
-            "MP3 dosyasını muzik/arkaplan.mp3 yoluna ekle.";
+            "MP3 dosyasını muzik/arkaplan.mp3 konumuna ekle.";
         }
       } catch (error) {
-        showError(photoGallery, error);
-        showError(videoGallery, error);
+        console.error(error);
+        showMessage(photoGallery, "Fotoğraflar yüklenemedi: " + error.message);
+        showMessage(videoGallery, "Videolar yüklenemedi: " + error.message);
         musicButton.disabled = true;
         musicButton.textContent = "Müzik yüklenemedi";
         musicStatus.textContent = error.message;
@@ -645,11 +644,9 @@
         try {
           await music.play();
           musicButton.textContent = "❚❚ Müziği durdur";
-          musicStatus.textContent = "";
         } catch (error) {
-          musicStatus.textContent =
-            "Müzik başlatılamadı. MP3 dosyasını kontrol et.";
           console.error(error);
+          musicStatus.textContent = "Müzik başlatılamadı. MP3 dosyasını kontrol et.";
         }
       } else {
         music.pause();
@@ -657,8 +654,8 @@
       }
     });
 
-    music.addEventListener("ended", () => {
-      musicButton.textContent = "▶ Müziği başlat";
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeLightbox();
     });
 
     loadSiteMedia();
