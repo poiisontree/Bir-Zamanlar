@@ -117,9 +117,7 @@ font-size:30px;
 margin:25px;
 }
 
-section{
-padding:100px 7%;
-}
+section{padding:100px 7%}
 
 .section-heading{
 text-align:center;
@@ -205,28 +203,18 @@ text-align:center;
 padding:40px;
 font-size:22px;
 color:var(--gold);
+grid-column:1/-1;
 }
 
-.letter{
-max-width:750px;
-margin:auto;
-padding:65px 30px;
+.status{
 text-align:center;
-border:1px solid #87634f;
-background:#31090e88;
-}
-
-.letter .symbol{font-size:45px}
-
-.letter p{
-font-size:25px;
-font-style:italic;
-line-height:1.8;
-margin-top:25px;
+color:var(--gold);
+font-size:19px;
+padding:25px;
 }
 
 footer{
-padding:65px 20px;
+padding:55px 20px;
 text-align:center;
 border-top:1px solid #ffffff20;
 background:#160607;
@@ -284,7 +272,6 @@ section{padding:70px 5%}
 <nav>
 <a href="#photos">Fotoğraflar</a>
 <a href="#videos">Videolar</a>
-<a href="#letter">Mektup</a>
 </nav>
 </header>
 
@@ -311,6 +298,7 @@ Birlikte yaşanmış, biriktirilmiş ve zamana bırakılmış bütün güzel an�
 <div id="photoGallery" class="gallery">
 <div class="loading">Fotoğraflar yükleniyor...</div>
 </div>
+<div id="photoStatus" class="status"></div>
 </section>
 
 <section id="videos">
@@ -327,26 +315,12 @@ Sesleri, gülüşleri ve yeniden yaşanamayacak küçük anları...
 <div id="videoGallery" class="video-grid">
 <div class="loading">Videolar yükleniyor...</div>
 </div>
-</section>
-
-<section id="letter">
-<div class="section-heading">
-<small>KALBE KALANLAR</small>
-<h2>Son Bir Mektup...</h2>
-</div>
-
-<div class="letter">
-<div class="symbol">✉️</div>
-<div class="ornament">❀</div>
-<p>Her şey geçer, zaman değişir.<br>
-Ama bazı anılar, bir zamanlar gerçekten yaşandığını hatırlatmak için kalır.</p>
-<div class="ornament">🦢</div>
-</div>
+<div id="videoStatus" class="status"></div>
 </section>
 
 <footer>
 Bir zamanlar yaşanmış olanlara...
-<div class="ornament">✦</div>
+<div class="ornament">🦢</div>
 </footer>
 
 <div id="lightbox" onclick="this.style.display='none'">
@@ -355,83 +329,135 @@ Bir zamanlar yaşanmış olanlara...
 </div>
 
 <script>
-const OWNER = "poiisontree";
+const OWNER = "poissontree";
 const REPO = "Bir-Zamanlar";
 const BRANCH = "main";
 
-async function loadFolder(folder, elementId, type){
-const container=document.getElementById(elementId);
+const photoGallery = document.getElementById("photoGallery");
+const videoGallery = document.getElementById("videoGallery");
 
-try{
-const response=await fetch(
-https://api.github.com/repos/${OWNER}/${REPO}/contents/${encodeURIComponent(folder)}?ref=${BRANCH}
-);
-
-if(!response.ok) throw new Error("GitHub klasörüne ulaşılamadı");
-
-const files=await response.json();
-
-const allowed=type==="photo"
-? /\.(jpg|jpeg|png|webp|gif)$/i
-: /\.(mp4|webm|ogg|mov)$/i;
-
-const media=files
-.filter(file=>file.type==="file" && allowed.test(file.name))
-.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
-
-container.innerHTML="";
-
-if(media.length===0){
-container.innerHTML='<div class="loading">Henüz dosya bulunamadı.</div>';
-return;
+function rawUrl(path){
+return "https://raw.githubusercontent.com/" +
+OWNER + "/" + REPO + "/" + BRANCH + "/" +
+path.split("/").map(encodeURIComponent).join("/");
 }
 
-media.forEach(file=>{
-const url=file.download_url;
+async function loadAllMedia(){
 
-if(type==="photo"){
-const card=document.createElement("div");
-card.className="photo";
+try{
 
-const img=document.createElement("img");
-img.src=url;
-img.alt="Bir anı";
-img.loading="lazy";
-img.onclick=()=>{
-document.getElementById("largeImage").src=url;
-document.getElementById("lightbox").style.display="flex";
+const response = await fetch(
+https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1
+);
+
+if(!response.ok){
+throw new Error("GitHub bağlantısı başarısız: " + response.status);
+}
+
+const data = await response.json();
+
+if(data.truncated){
+throw new Error("GitHub dosya listesi eksik döndü.");
+}
+
+const tree = data.tree || [];
+
+const photos = tree.filter(file =>
+file.type === "blob" &&
+file.path.startsWith("fotoğraflar/") &&
+(/\.(jpg|jpeg|png|webp|gif)$/i).test(file.path)
+).sort((a,b)=>a.path.localeCompare(b.path,undefined,{numeric:true}));
+
+const videos = tree.filter(file =>
+file.type === "blob" &&
+file.path.startsWith("videolar/") &&
+(/\.(mp4|webm|ogg|mov|m4v)$/i).test(file.path)
+).sort((a,b)=>a.path.localeCompare(b.path,undefined,{numeric:true}));
+
+photoGallery.innerHTML = "";
+videoGallery.innerHTML = "";
+
+if(photos.length === 0){
+photoGallery.innerHTML =
+'<div class="loading">Fotoğraf bulunamadı.</div>';
+}else{
+
+photos.forEach(file=>{
+
+const url = rawUrl(file.path);
+
+const card = document.createElement("div");
+card.className = "photo";
+
+const img = document.createElement("img");
+img.src = url;
+img.alt = "Bir anı";
+img.loading = "lazy";
+img.decoding = "async";
+
+img.onclick = ()=>{
+document.getElementById("largeImage").src = url;
+document.getElementById("lightbox").style.display = "flex";
 };
 
 card.appendChild(img);
-container.appendChild(card);
+photoGallery.appendChild(card);
 
-}else{
-const card=document.createElement("div");
-card.className="video-card";
-
-const video=document.createElement("video");
-video.src=url;
-video.controls=true;
-video.preload="metadata";
-video.playsInline=true;
-
-const caption=document.createElement("p");
-caption.textContent="Bir zamanlar...";
-
-card.append(video,caption);
-container.appendChild(card);
-}
 });
 
-}catch(error){
-container.innerHTML=
-'<div class="loading">Dosyalar yüklenemedi. GitHub klasör bağlantısını kontrol edin.</div>';
-console.error(error);
-}
 }
 
-loadFolder("fotoğraflar","photoGallery","photo");
-loadFolder("videolar","videoGallery","video");
+if(videos.length === 0){
+videoGallery.innerHTML =
+'<div class="loading">Video bulunamadı.</div>';
+}else{
+
+videos.forEach(file=>{
+
+const url = rawUrl(file.path);
+
+const card = document.createElement("div");
+card.className = "video-card";
+
+const video = document.createElement("video");
+video.src = url;
+video.controls = true;
+video.preload = "none";
+video.playsInline = true;
+
+const caption = document.createElement("p");
+caption.textContent = "Bir zamanlar...";
+
+card.append(video,caption);
+videoGallery.appendChild(card);
+
+});
+
+}
+
+document.getElementById("photoStatus").textContent =
+photos.length + " fotoğraf bulundu.";
+
+document.getElementById("videoStatus").textContent =
+videos.length + " video bulundu.";
+
+}catch(error){
+
+console.error(error);
+
+photoGallery.innerHTML =
+'<div class="loading">Fotoğraflar yüklenemedi. Sayfayı yenileyin.</div>';
+
+videoGallery.innerHTML =
+'<div class="loading">Videolar yüklenemedi. Sayfayı yenileyin.</div>';
+
+document.getElementById("photoStatus").textContent = error.message;
+
+}
+
+}
+
+loadAllMedia();
 </script>
 
 </body>
