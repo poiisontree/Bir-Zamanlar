@@ -1,434 +1,484 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bir Zamanlar...</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bir Zamanlar...</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
 
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-:root{
---wine:#57070e;
---deep:#180607;
---gold:#c5a17b;
---cream:#eee3d8;
-}
+    :root {
+      --wine: #57070e;
+      --deep: #180607;
+      --gold: #c5a17b;
+      --cream: #eee3d8;
+    }
 
-html{scroll-behavior:smooth}
+    html {
+      scroll-behavior: smooth;
+    }
 
-body{
-background:#100506;
-color:var(--cream);
-font-family:'Cormorant Garamond',serif;
-overflow-x:hidden;
-}
+    body {
+      background: #100506;
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+    }
 
-body:before{
-content:"";
-position:fixed;
-inset:0;
-z-index:-1;
-background:
-radial-gradient(ellipse at 15% 20%,#55101855,transparent 45%),
-radial-gradient(ellipse at 85% 80%,#420a1055,transparent 45%),
-#100506;
-}
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse at 15% 20%, #55101855, transparent 45%),
+        radial-gradient(ellipse at 85% 80%, #420a1055, transparent 45%),
+        #100506;
+    }
 
-header{
-padding:25px 7%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-border-bottom:1px solid #ffffff20;
-background:#140607;
-}
+    header {
+      padding: 25px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ffffff20;
+      background: #140607;
+    }
 
-.logo{
-font-family:'Great Vibes',cursive;
-font-size:35px;
-color:var(--cream);
-}
+    .logo {
+      font-family: 'Great Vibes', cursive;
+      font-size: 35px;
+      color: var(--cream);
+    }
 
-nav a{
-color:#d8c5b7;
-text-decoration:none;
-margin-left:25px;
-font-size:18px;
-}
+    nav a {
+      color: #d8c5b7;
+      text-decoration: none;
+      margin-left: 25px;
+      font-size: 18px;
+    }
 
-nav a:hover{color:var(--gold)}
+    nav a:hover {
+      color: var(--gold);
+    }
 
-.hero{
-min-height:650px;
-display:flex;
-align-items:center;
-justify-content:center;
-text-align:center;
-position:relative;
-padding:80px 20px;
-background:
-linear-gradient(#17050688,#17050699),
-radial-gradient(ellipse at center,#79131c,#200609 70%);
-}
+    .hero {
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      padding: 80px 20px;
+      background:
+        linear-gradient(#17050688, #17050699),
+        radial-gradient(ellipse at center, #79131c, #200609 70%);
+    }
 
-.hero:before,.hero:after{
-content:"🦢";
-position:absolute;
-font-size:100px;
-opacity:.18;
-}
+    .hero::before,
+    .hero::after {
+      content: "🦢";
+      position: absolute;
+      font-size: 100px;
+      opacity: 0.18;
+    }
 
-.hero:before{left:5%;top:20%}
-.hero:after{right:5%;bottom:15%;transform:scaleX(-1)}
+    .hero::before {
+      left: 5%;
+      top: 20%;
+    }
 
-.hero-content{
-border:1px solid #c5a17b88;
-padding:75px 45px;
-max-width:850px;
-width:100%;
-background:#19070866;
-}
+    .hero::after {
+      right: 5%;
+      bottom: 15%;
+      transform: scaleX(-1);
+    }
 
-.eyebrow{
-letter-spacing:7px;
-color:var(--gold);
-font-size:15px;
-}
+    .hero-content {
+      border: 1px solid #c5a17b88;
+      padding: 75px 45px;
+      max-width: 850px;
+      width: 100%;
+      background: #19070866;
+    }
 
-h1{
-font-family:'Great Vibes',cursive;
-font-size:clamp(65px,12vw,125px);
-font-weight:400;
-margin:25px 0;
-}
+    .eyebrow {
+      letter-spacing: 7px;
+      color: var(--gold);
+      font-size: 15px;
+    }
 
-.hero p{
-font-size:23px;
-font-style:italic;
-color:#d6c3b7;
-}
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(65px, 12vw, 125px);
+      font-weight: 400;
+      margin: 25px 0;
+    }
 
-.ornament{
-color:var(--gold);
-font-size:30px;
-margin:25px;
-}
+    .hero p {
+      font-size: 23px;
+      font-style: italic;
+      color: #d6c3b7;
+    }
 
-section{padding:100px 7%}
+    .ornament {
+      color: var(--gold);
+      font-size: 30px;
+      margin: 25px;
+    }
 
-.section-heading{
-text-align:center;
-margin-bottom:55px;
-}
+    section {
+      padding: 100px 7%;
+    }
 
-.section-heading small{
-color:var(--gold);
-letter-spacing:5px;
-}
+    .section-heading {
+      text-align: center;
+      margin-bottom: 55px;
+    }
 
-.section-heading h2{
-font-size:48px;
-font-weight:400;
-font-style:italic;
-margin-top:12px;
-}
+    .section-heading small {
+      color: var(--gold);
+      letter-spacing: 5px;
+    }
 
-.section-heading .ornament{margin:10px}
+    .section-heading h2 {
+      font-size: 48px;
+      font-weight: 400;
+      font-style: italic;
+      margin-top: 12px;
+    }
 
-.intro{
-text-align:center;
-max-width:700px;
-margin:0 auto 65px;
-font-size:23px;
-font-style:italic;
-line-height:1.8;
-color:#cbb9ad;
-}
+    .section-heading .ornament {
+      margin: 10px;
+    }
 
-.gallery{
-display:grid;
-grid-template-columns:repeat(4,minmax(0,1fr));
-gap:16px;
-}
+    .intro {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 65px;
+      font-size: 23px;
+      font-style: italic;
+      line-height: 1.8;
+      color: #cbb9ad;
+    }
 
-.photo{
-background:#25090d;
-border:1px solid #76504a;
-overflow:hidden;
-cursor:pointer;
-}
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
 
-.photo img{
-width:100%;
-height:260px;
-object-fit:cover;
-display:block;
-transition:transform .6s;
-}
+    .photo {
+      background: #25090d;
+      border: 1px solid #76504a;
+      overflow: hidden;
+      cursor: pointer;
+    }
 
-.photo:hover img{transform:scale(1.07)}
+    .photo img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s;
+    }
 
-.video-grid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:25px;
-}
+    .photo:hover img {
+      transform: scale(1.07);
+    }
 
-.video-card{
-background:#26090d;
-border:1px solid #76504a;
-padding:12px;
-}
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 25px;
+    }
 
-.video-card video{
-width:100%;
-display:block;
-max-height:420px;
-background:#090405;
-}
+    .video-card {
+      background: #26090d;
+      border: 1px solid #76504a;
+      padding: 12px;
+    }
 
-.video-card p{
-padding:15px;
-text-align:center;
-font-size:20px;
-font-style:italic;
-color:#d8c5b7;
-}
+    .video-card video {
+      width: 100%;
+      display: block;
+      max-height: 420px;
+      background: #090405;
+    }
 
-.loading{
-text-align:center;
-padding:40px;
-font-size:22px;
-color:var(--gold);
-grid-column:1/-1;
-}
+    .video-card p {
+      padding: 15px;
+      text-align: center;
+      font-size: 20px;
+      font-style: italic;
+      color: #d8c5b7;
+    }
 
-.status{
-text-align:center;
-color:var(--gold);
-font-size:19px;
-padding:25px;
-}
+    .loading {
+      text-align: center;
+      padding: 40px;
+      font-size: 22px;
+      color: var(--gold);
+      grid-column: 1 / -1;
+    }
 
-footer{
-padding:55px 20px;
-text-align:center;
-border-top:1px solid #ffffff20;
-background:#160607;
-color:#c5a17b;
-font-size:21px;
-font-style:italic;
-}
+    .status {
+      text-align: center;
+      color: var(--gold);
+      font-size: 19px;
+      padding: 25px;
+    }
 
-#lightbox{
-position:fixed;
-inset:0;
-background:#000e;
-z-index:20;
-display:none;
-align-items:center;
-justify-content:center;
-padding:20px;
-}
+    footer {
+      padding: 55px 20px;
+      text-align: center;
+      border-top: 1px solid #ffffff20;
+      background: #160607;
+      color: #c5a17b;
+      font-size: 21px;
+      font-style: italic;
+    }
 
-#lightbox img{
-max-width:95%;
-max-height:90vh;
-object-fit:contain;
-}
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: #000e;
+      z-index: 20;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
 
-#lightbox button{
-position:absolute;
-top:20px;
-right:25px;
-background:none;
-border:0;
-color:white;
-font-size:40px;
-cursor:pointer;
-}
+    #lightbox img {
+      max-width: 95%;
+      max-height: 90vh;
+      object-fit: contain;
+    }
 
-@media(max-width:750px){
-header{flex-direction:column;gap:20px}
-nav a{margin:0 9px;font-size:16px}
-.hero{min-height:500px}
-.hero-content{padding:55px 15px}
-.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.photo img{height:190px}
-.video-grid{grid-template-columns:1fr}
-section{padding:70px 5%}
-.section-heading h2{font-size:38px}
-}
-</style>
+    #lightbox button {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      background: none;
+      border: 0;
+      color: white;
+      font-size: 40px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 750px) {
+      header {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      nav a {
+        margin: 0 9px;
+        font-size: 16px;
+      }
+
+      .hero {
+        min-height: 500px;
+      }
+
+      .hero-content {
+        padding: 55px 15px;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+
+      .photo img {
+        height: 190px;
+      }
+
+      .video-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 70px 5%;
+      }
+
+      .section-heading h2 {
+        font-size: 38px;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <header>
+    <div class="logo">Bir Zamanlar...</div>
+    <nav>
+      <a href="#photos">Fotoğraflar</a>
+      <a href="#videos">Videolar</a>
+    </nav>
+  </header>
 
-<header>
-<div class="logo">Bir Zamanlar...</div>
-<nav>
-<a href="#photos">Fotoğraflar</a>
-<a href="#videos">Videolar</a>
-</nav>
-</header>
+  <div class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">BİR ZAMANLARIN HATIRASINA</div>
+      <h1>Bir Zamanlar...</h1>
+      <p>Bazı anılar, zaman geçse de kalbin bir yerinde yaşar.</p>
+      <div class="ornament">❀ ✦ ❀</div>
+    </div>
+  </div>
 
-<div class="hero">
-<div class="hero-content">
-<div class="eyebrow">BİR ZAMANLARIN HATIRASINA</div>
-<h1>Bir Zamanlar...</h1>
-<p>Bazı anılar, zaman geçse de kalbin bir yerinde yaşar.</p>
-<div class="ornament">❀ ✦ ❀</div>
-</div>
-</div>
+  <section id="photos">
+    <div class="section-heading">
+      <small>UNUTULMAYAN ANLAR</small>
+      <h2>Fotoğraflar</h2>
+      <div class="ornament">❧</div>
+    </div>
 
-<section id="photos">
-<div class="section-heading">
-<small>UNUTULMAYAN ANLAR</small>
-<h2>Fotoğraflar</h2>
-<div class="ornament">❧</div>
-</div>
+    <div class="intro">
+      Birlikte yaşanmış, biriktirilmiş ve zamana bırakılmış bütün güzel anılar...
+    </div>
 
-<div class="intro">
-Birlikte yaşanmış, biriktirilmiş ve zamana bırakılmış bütün güzel anılar...
-</div>
+    <div id="photoGallery" class="gallery">
+      <div class="loading">Fotoğraflar yükleniyor...</div>
+    </div>
+  </section>
 
-<div id="photoGallery" class="gallery">
-<div class="loading">Fotoğraflar yükleniyor...</div>
-</div>
-<div id="photoStatus" class="status"></div>
-</section>
+  <section id="videos">
+    <div class="section-heading">
+      <small>ZAMANIN İÇİNDEN</small>
+      <h2>Videolar</h2>
+      <div class="ornament">❧</div>
+    </div>
 
-<section id="videos">
-<div class="section-heading">
-<small>ZAMANIN İÇİNDEN</small>
-<h2>Videolar</h2>
-<div class="ornament">❧</div>
-</div>
+    <div class="intro">
+      Sesleri, gülüşleri ve yeniden yaşanamayacak küçük anları...
+    </div>
 
-<div class="intro">
-Sesleri, gülüşleri ve yeniden yaşanamayacak küçük anları...
-</div>
+    <div id="videoGallery" class="video-grid">
+      <div class="loading">Videolar yükleniyor...</div>
+    </div>
+  </section>
 
-<div id="videoGallery" class="video-grid">
-<div class="loading">Videolar yükleniyor...</div>
-</div>
-<div id="videoStatus" class="status"></div>
-</section>
+  <footer>
+    Bir zamanlar yaşanmış olanlara...
+    <div class="ornament">🦢</div>
+  </footer>
 
-<footer>
-Bir zamanlar yaşanmış olanlara...
-<div class="ornament">🦢</div>
-</footer>
+  <div id="lightbox" onclick="this.style.display='none'">
+    <button
+      type="button"
+      aria-label="Kapat"
+      onclick="event.stopPropagation(); document.getElementById('lightbox').style.display='none'"
+    >×</button>
+    <img id="largeImage" src="" alt="Büyütülmüş fotoğraf">
+  </div>
 
-<div id="lightbox" onclick="this.style.display='none'">
-<button onclick="event.stopPropagation();document.getElementById('lightbox').style.display='none'">×</button>
-<img id="largeImage" src="" alt="Fotoğraf">
-</div>
+  <script>
+    const OWNER = "poiisontree";
+    const REPO = "Bir-Zamanlar";
+    const BRANCH = "main";
 
-<script>
-const OWNER = "poissontree";
-const REPO = "Bir-Zamanlar";
-const BRANCH = "main";
+    async function loadFolder(folder, elementId, type) {
+      const container = document.getElementById(elementId);
+      container.innerHTML = '<div class="loading">Yükleniyor...</div>';
 
-async function loadFolder(folder, elementId, type) {
-  const container = document.getElementById(elementId);
+      try {
+        const response = await fetch(
+          `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`
+        );
 
-  try {
-    container.innerHTML = '<div class="loading">Yükleniyor...</div>';
+        if (!response.ok) {
+          throw new Error("GitHub dosya listesi alınamadı: " + response.status);
+        }
 
-    // Önce ana depodaki klasörleri bul
-    const rootResponse = await fetch(
-      https://api.github.com/repos/${OWNER}/${REPO}/contents?ref=${BRANCH}
-    );
+        const data = await response.json();
 
-    if (!rootResponse.ok) {
-      throw new Error("Ana depo bulunamadı: " + rootResponse.status);
-    }
+        if (data.truncated) {
+          throw new Error("GitHub dosya listesini tamamını gönderemedi.");
+        }
 
-    const root = await rootResponse.json();
+        const extensions = type === "photo"
+          ? /\.(jpg|jpeg|png|webp|gif)$/i
+          : /\.(mp4|webm|ogg|mov|m4v)$/i;
 
-    const folderEntry = root.find(item =>
-      item.type === "dir" &&
-      item.name.normalize("NFC") === folder.normalize("NFC")
-    );
+        const files = data.tree
+          .filter(file =>
+            file.type === "blob" &&
+            file.path.startsWith(folder + "/") &&
+            extensions.test(file.path)
+          )
+          .sort((a, b) =>
+            a.path.localeCompare(b.path, undefined, { numeric: true })
+          );
 
-    if (!folderEntry) {
-      throw new Error(folder + " klasörü bulunamadı");
-    }
+        container.innerHTML = "";
 
-    // Klasörün GitHub tarafından verilen gerçek adresini kullan
-    const response = await fetch(folderEntry.url);
+        if (files.length === 0) {
+          container.innerHTML =
+            '<div class="loading">Bu klasörde uygun dosya bulunamadı.</div>';
+          return;
+        }
 
-    if (!response.ok) {
-      throw new Error("Klasör okunamadı: " + response.status);
-    }
+        for (const file of files) {
+          const encodedPath = file.path
+            .split("/")
+            .map(encodeURIComponent)
+            .join("/");
 
-    const files = await response.json();
+          const fileUrl =
+            `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${encodedPath}`;
 
-    const allowed = type === "photo"
-      ? /\.(jpg|jpeg|png|webp|gif)$/i
-      : /\.(mp4|webm|ogg|mov)$/i;
+          const card = document.createElement("div");
+          card.className = type === "photo" ? "photo" : "video-card";
 
-    const media = files
-      .filter(file => file.type === "file" && allowed.test(file.name))
-      .sort((a, b) =>
-        a.name.localeCompare(b.name, undefined, { numeric: true })
-      );
+          if (type === "photo") {
+            const img = document.createElement("img");
+            img.src = fileUrl;
+            img.alt = "Bir anı";
+            img.loading = "lazy";
 
-    container.innerHTML = "";
+            img.addEventListener("click", () => {
+              document.getElementById("largeImage").src = fileUrl;
+              document.getElementById("lightbox").style.display = "flex";
+            });
 
-    if (!media.length) {
-      container.innerHTML =
-        '<div class="loading">Dosya bulunamadı.</div>';
-      return;
-    }
+            card.appendChild(img);
+          } else {
+            const video = document.createElement("video");
+            video.src = fileUrl;
+            video.controls = true;
+            video.preload = "metadata";
+            video.playsInline = true;
 
-    media.forEach(file => {
-      const card = document.createElement("div");
-      card.className = type === "photo" ? "photo" : "video-card";
+            const caption = document.createElement("p");
+            caption.textContent = "Bir zamanlar...";
 
-      if (type === "photo") {
-        const img = document.createElement("img");
-        img.src = file.download_url;
-        img.alt = "Bir anı";
-        img.loading = "lazy";
+            card.append(video, caption);
+          }
 
-        img.onclick = () => {
-          document.getElementById("largeImage").src = img.src;
-          document.getElementById("lightbox").style.display = "flex";
-        };
+          container.appendChild(card);
+        }
+      } catch (error) {
+        console.error(error);
+        container.innerHTML = "";
 
-        card.appendChild(img);
-      } else {
-        const video = document.createElement("video");
-        video.src = file.download_url;
-        video.controls = true;
-        video.preload = "metadata";
-        video.playsInline = true;
-
-        const caption = document.createElement("p");
-        caption.textContent = "Bir zamanlar...";
-
-        card.append(video, caption);
+        const message = document.createElement("div");
+        message.className = "loading";
+        message.textContent = "Yükleme hatası: " + error.message;
+        container.appendChild(message);
       }
+    }
 
-      container.appendChild(card);
-    });
-
-  } catch (error) {
-    console.error(error);
-    container.innerHTML =
-      '<div class="loading">Yükleme hatası: ' +
-      error.message + '</div>';
-  }
-}
-
-loadFolder("fotoğraflar", "photoGallery", "photo");
-loadFolder("videolar", "videoGallery", "video");
-</script>
-
+    loadFolder("fotoğraflar", "photoGallery", "photo");
+    loadFolder("videolar", "videoGallery", "video");
+  </script>
 </body>
 </html>
