@@ -261,7 +261,7 @@
       text-align: center;
     }
 
-    /* Kenarlardaki zambak süsleri */
+    /* Mevcut zambak süsleri */
     .lily {
       position: fixed;
       z-index: 2;
@@ -317,6 +317,104 @@
       cursor: pointer;
     }
 
+    /* Kuğular zambaklardan farklı yüksekliklerde */
+    .edge-swan {
+      position: fixed;
+      z-index: 5;
+      color: var(--gold);
+      font-size: 58px;
+      opacity: 0.38;
+      pointer-events: none;
+      filter: drop-shadow(0 0 10px #c5a17b66);
+    }
+
+    .edge-swan-left {
+      top: 16%;
+      left: 8px;
+    }
+
+    .edge-swan-right {
+      top: 72%;
+      right: 8px;
+      transform: scaleX(-1);
+    }
+
+    /* Mektup düğmesi ve açılan pencere */
+    .letter-open-button {
+      display: block;
+      margin: 0 auto;
+      padding: 11px 26px;
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: var(--cream);
+      font: 20px 'Cormorant Garamond', serif;
+      cursor: pointer;
+    }
+
+    .letter-open-button:hover {
+      background: var(--gold);
+      color: var(--deep);
+    }
+
+    .letter-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: #000e;
+    }
+
+    .letter-overlay.open {
+      display: flex;
+    }
+
+    .letter-window {
+      position: relative;
+      width: min(850px, 100%);
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 40px;
+      border: 1px solid var(--gold);
+      background: #180607;
+    }
+
+    .letter-window h2 {
+      margin: 0 40px 25px;
+      color: var(--gold);
+      font-size: 32px;
+      font-weight: 400;
+      font-style: italic;
+      text-align: center;
+    }
+
+    .letter-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      margin: -24px -20px 0 0;
+      border: 0;
+      background: transparent;
+      color: var(--cream);
+      font-size: 40px;
+      cursor: pointer;
+    }
+
+    .letter-copy {
+      clear: both;
+      color: var(--cream);
+      font-size: 21px;
+      font-style: italic;
+      line-height: 1.85;
+      white-space: pre-line;
+    }
+
+    body.letter-open {
+      overflow: hidden;
+    }
+
     @media (max-width: 750px) {
       header {
         flex-direction: column;
@@ -365,11 +463,37 @@
       .lily-right {
         right: 1px;
       }
+
+      .edge-swan {
+        font-size: 38px;
+        opacity: 0.3;
+      }
+
+      .edge-swan-left {
+        top: 12%;
+        left: 1px;
+      }
+
+      .edge-swan-right {
+        top: 76%;
+        right: 1px;
+      }
+
+      .letter-window {
+        padding: 30px 22px;
+      }
+
+      .letter-copy {
+        font-size: 19px;
+      }
     }
   </style>
 </head>
 
 <body>
+  <div class="edge-swan edge-swan-left" aria-hidden="true">🦢</div>
+  <div class="edge-swan edge-swan-right" aria-hidden="true">🦢</div>
+
   <!-- Kenarlardaki zambak çizimleri -->
   <div class="lily lily-left" aria-hidden="true">
     <svg viewBox="0 0 100 180" xmlns="http://www.w3.org/2000/svg">
@@ -420,7 +544,9 @@
 
   <div class="music-section">
     <p>Bu anılara eşlik etsin...</p>
-    <audio id="backgroundMusic" loop preload="none"></audio>
+    <audio id="backgroundMusic" loop preload="none">
+      <source src="https://raw.githubusercontent.com/poiisontree/Bir-Zamanlar/main/muzik/arkaplan.mp3" type="audio/mpeg">
+    </audio>
     <button id="musicButton" class="music-button" type="button" disabled>
       Müzik hazırlanıyor...
     </button>
@@ -475,7 +601,9 @@
         <h2>Mektup</h2>
         <div class="ornament">❧</div>
       </div>
-      <div class="letter-space"></div>
+      <button id="openLetterButton" class="letter-open-button" type="button">
+        ✉ Mektubu oku
+      </button>
     </section>
   </main>
 
@@ -484,6 +612,22 @@
   <div id="lightbox" onclick="closeLightbox()">
     <button type="button" aria-label="Kapat" onclick="event.stopPropagation(); closeLightbox()">×</button>
     <img id="largeImage" src="" alt="Büyütülmüş fotoğraf" onclick="event.stopPropagation()">
+  </div>
+
+  <div id="letterOverlay" class="letter-overlay" aria-hidden="true">
+    <article class="letter-window" role="dialog" aria-modal="true" aria-labelledby="letterHeading">
+      <button id="closeLetterButton" class="letter-close" type="button" aria-label="Mektubu kapat">×</button>
+      <h2 id="letterHeading">Mektup</h2>
+      <div class="letter-copy">Bir zamanlar dünyam olan insana…
+Nereden başlayacağımı bilmiyorum. Belki de insan, bir zamanlar hayatının en güzel yerinde duran birine son kez bir şeyler anlatmak istediğinde hiçbir kelime yeterli gelmiyor.
+Bu sayfayı hazırlarken kaç kez geçmişe döndüm, kaç kez bir fotoğrafın üzerinde durup uzun uzun baktım, kaç kez kendimi o günlere yeniden gitmiş gibi hissettim bilmiyorum. Bazen bir fotoğrafa bakarken yalnızca orada gördüğümüz iki insanı değil, o günkü kalbimizi, heyecanımızı, birbirimize bakışımızı ve henüz hiçbir şeyin bu kadar zorlaşmadığı zamanları da özlüyor insan. Hatırlıyor musun? Bir zamanlar küçücük şeylerden mutlu olurduk. Birlikte geçireceğimiz birkaç saat için planlar yapar, birbirimize anlatacaklarımızı biriktirir, geleceğimizden bahsederdik. Bir evimiz olacaktı. İçinde birlikte seçeceğimiz eşyalar, belki akşamları aynı sofrada buluşacağımız günler, birbirimize anlatacağımız binlerce şey olacaktı. Hayatın nasıl olacağını bilmiyorduk ama birbirimizin yanında olacağımıza inanıyorduk. Ben seni yalnızca güzel günlerimde yanımda olsun diye sevmedim. Seninle hayatın sıradan günlerini de paylaşmak istedim. Yorgun geldiğimiz akşamları, birlikte içeceğimiz kahveleri, bazen hiçbir şey konuşmadan oturacağımız sessiz saatleri, küçük tartışmalarımızın ardından yeniden birbirimize sarılmayı… Benim hayalimde seninle yaşlanmak ve hatta ahirette buluşmak da vardı. Belki de en çok bu yüzden bugün bütün bunlara bakmak biraz canımı acıtıyor. İnsan bir ilişkinin bittiğini kabul edebiliyor belki ama bir zamanlar bütün geleceğini içine yerleştirdiği bir insanın artık o gelecekte olmayışına alışmak kolay olmuyor.
+Buradaki fotoğrafların hiçbirinde bugün yaşadığımız kırgınlıklar yok. Hiçbirinde birbirimize söyleyemediğimiz cümleler, ailelerimizin arasında yaşananlar, gözyaşlarımız veya birbirimizi ne kadar yorduğumuz görünmüyor. Burada yalnızca bir zamanlar birbirini çok seven iki insan var.
+Ve ben o iki insanı o şekilde hatırlamak istiyorum. Sana kızdığım, kırıldığım, anlamakta zorlandığım çok şey oldu. Belki benim de seni anlamakta eksik kaldığım, kalbini incittiğim zamanlar oldu. Tabi sana göre kavgacı,narsist,saygısız,bencil bir insan gibiymişim. Ama keşke bazı şeyleri daha güzel konuşabilseydik. Keşke birbirimizin kalbini bu kadar yormadan, birbirimize yabancılaşmadan önce birbirimize yeniden sarılabilseydik. Keşke bazı günler hiç yaşanmasaydı. Ama hayatın en acı taraflarından biri de insanın bazı şeyleri ancak yaşadıktan sonra anlayabilmesi sanırım. Biliyor musun, ben bir zamanlar seninle ilgili kurduğum hayallerin hiçbirini küçük görmüyorum. Birlikte seçtiğimiz bir evin, konuştuğumuz bir düğünün, yapmayı planladığımız yolculukların, oynayacağımız oyunların, hatta gelecekte çocuklarımız olursa nasıl bir anne ve baba olacağımız üzerine yaptığımız konuşmaların bile benim için bir anlamı vardı. Çünkü ben bunları gerçekten yaşayacağımıza inanarak kurmuştum.
+Belki de bu sayfayı hazırlamamın nedeni tam olarak bu. Bir zamanlar bu kadar çok şey paylaşmış iki insanın hikâyesinin yalnızca son günlerinde yaşanan acılardan kırıcı sözlerden ibaret kalmasını istemedim. Sen benim hayatımda sıradan bir insan olmadın Aydın. Bir dönem en güzel haberlerimi ilk anlatmak istediğim, başıma bir şey geldiğinde sesini duymak için aradığım, geleceği düşünürken yanında hayal ettiğim insandın. Sana ait küçük bir ayrıntıyı bile hatırlayacak kadar, bazen senin mutluluğunu kendi mutluluğum gibi görecek kadar sevdim seni. Şimdi bütün bunları yeniden yaşama ihtimalimiz var mı,pek sanmıyorum ve bilmiyorum. Aslında apaçık bir şekilde istemediğini dile getirdin. Belki hayat bizi bir daha hiçbir zaman aynı yerde buluşturmayacak. Belki yıllar sonra bu fotoğraflara baktığımızda birbirimizin hayatında ne kadar farklı insanlar olacağız. Ama umarım o gün geldiğinde birbirimizin kalbinde bıraktığımız güzel şeyleri de hatırlayabiliriz. Senden beni hatırlamanı istemiyorum. Beni özlemeni, pişman olmanı ya da geçmişe dönmeni de istemiyorum. Yalnızca bir zamanlar seni bütün kalbiyle seven birinin olduğunu bilmeni istiyorum. Sürekli kötüye odaklanmak yerine. Bir gün hayatında her şey yoluna girdiğinde, kendini gerçekten huzurlu hissettiğinde, umarım yüzünde güzel bir tebessüm olur. Umarım hayalini kurduğun hayatı yaşarsın. Umarım kendine iyi bakar, sağlığını korur, kalbini güzelliklere açık tutarsın. Ve olur da bir gün yolun buraya yeniden düşerse, lütfen yalnızca nasıl bittiğimize bakma. Bir zamanlar nasıl başladığımızı da hatırlamanı isterim. Ben seni güzel hatırlamak istiyorum Aydın. Çünkü bütün yaşananlara rağmen, bir zamanlar seninle çok güzel bir hikayemiz vardı. Bu yüzden de telefon da bana söylediğin onca kırıcı şeye rağmen senden nefret etmiyorum. Belki aynı hayata uyanamadık. Belki birbirimize verdiğimiz sözlerin hepsini gerçekleştiremedik. Ama bir zamanlar aynı hayalin içinde uyandığımız günler oldu.
+İyi ki bir zamanlar yollarımız kesişmiş. İyi ki seni tanımışım. İyi ki hayatımın bir döneminde sen varmışsın. Artık bu defteri bir daha hiç açmamak üzere kapatıyorum yüzümde acının verdiği tebessüm ile.
+Hoşça kal benim bir zamanlar en güzel yarınım.
+Büşra 🤍</div>
+    </article>
   </div>
 
   <script>
@@ -496,6 +640,10 @@
     const music = document.getElementById("backgroundMusic");
     const musicButton = document.getElementById("musicButton");
     const musicStatus = document.getElementById("musicStatus");
+
+    music.src = "https://raw.githubusercontent.com/poiisontree/Bir-Zamanlar/main/muzik/arkaplan.mp3";
+    musicButton.disabled = false;
+    musicButton.textContent = "▶ Müziği başlat";
 
     function makeRawUrl(path) {
       const encodedPath = path
@@ -596,7 +744,7 @@
         const data = await response.json();
 
         if (data.truncated) {
-          throw new Error("GitHub dosya listesini tamamını gönderemedi.");
+          throw new Error("GitHub dosya listesini tamamlayamadı.");
         }
 
         const allFiles = data.tree.filter(file => file.type === "blob");
@@ -614,34 +762,33 @@
         displayPhotos(photoFiles);
         displayVideos(videoFiles);
 
-        const musicFile = allFiles.find(file =>
-          file.path.toLowerCase() === "muzik/arkaplan.mp3"
-        );
-
-       music.src = new URL("muzik/arkaplan.mp3", document.baseURI).href;
-       music.load();
-
-       musicButton.disabled = false;
-       musicButton.textContent = "▶ Müziği başlat";
-       musicStatus.textContent = "";
+        music.src = "https://raw.githubusercontent.com/poiisontree/Bir-Zamanlar/main/muzik/arkaplan.mp3";
+        music.load();
+        musicButton.disabled = false;
+        musicButton.textContent = "▶ Müziği başlat";
+        musicStatus.textContent = "";
       } catch (error) {
         console.error(error);
         showMessage(photoGallery, "Fotoğraflar yüklenemedi: " + error.message);
         showMessage(videoGallery, "Videolar yüklenemedi: " + error.message);
-        musicButton.disabled = true;
-        musicButton.textContent = "Müzik yüklenemedi";
         musicStatus.textContent = error.message;
       }
     }
+
+    music.addEventListener("error", () => {
+      const code = music.error ? music.error.code : "bilinmiyor";
+      musicStatus.textContent = "Ses dosyası yüklenemedi. Hata kodu: " + code;
+    });
 
     musicButton.addEventListener("click", async () => {
       if (music.paused) {
         try {
           await music.play();
           musicButton.textContent = "❚❚ Müziği durdur";
+          musicStatus.textContent = "";
         } catch (error) {
           console.error(error);
-          musicStatus.textContent = "Müzik başlatılamadı. MP3 dosyasını kontrol et.";
+          musicStatus.textContent = error.name + ": " + error.message;
         }
       } else {
         music.pause();
@@ -651,6 +798,36 @@
 
     document.addEventListener("keydown", event => {
       if (event.key === "Escape") closeLightbox();
+    });
+
+    const letterOverlay = document.getElementById("letterOverlay");
+    const openLetterButton = document.getElementById("openLetterButton");
+    const closeLetterButton = document.getElementById("closeLetterButton");
+
+    function closeLetter() {
+      letterOverlay.classList.remove("open");
+      letterOverlay.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("letter-open");
+    }
+
+    openLetterButton.addEventListener("click", () => {
+      letterOverlay.classList.add("open");
+      letterOverlay.setAttribute("aria-hidden", "false");
+      document.body.classList.add("letter-open");
+    });
+
+    closeLetterButton.addEventListener("click", closeLetter);
+
+    letterOverlay.addEventListener("click", event => {
+      if (event.target === letterOverlay) {
+        closeLetter();
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeLetter();
+      }
     });
 
     loadSiteMedia();
