@@ -762,11 +762,7 @@ Büşra 🤍</div>
         displayPhotos(photoFiles);
         displayVideos(videoFiles);
 
-        music.src = "https://raw.githubusercontent.com/poiisontree/Bir-Zamanlar/main/muzik/arkaplan.mp3";
-        music.load();
-        musicButton.disabled = false;
-        musicButton.textContent = "▶ Müziği başlat";
-        musicStatus.textContent = "";
+       musicStatus.textContent = "";
       } catch (error) {
         console.error(error);
         showMessage(photoGallery, "Fotoğraflar yüklenemedi: " + error.message);
