@@ -730,51 +730,42 @@ Büşra 🤍</div>
         videoGallery.appendChild(card);
       }
     }
+async function loadSiteMedia() {
+  try {
+    const response = await fetch(
+      `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`
+    );
 
-    async function loadSiteMedia() {
-      try {
-        const response = await fetch(
-          `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`
-        );
-
-        if (!response.ok) {
-          throw new Error("GitHub dosyaları alınamadı: " + response.status);
-        }
-
-        const data = await response.json();
-
-        if (data.truncated) {
-          throw new Error("GitHub dosya listesini tamamlayamadı.");
-        }
-
-        const allFiles = data.tree.filter(file => file.type === "blob");
-
-        const photoFiles = allFiles.filter(file =>
-          file.path.startsWith("fotoğraflar/") &&
-          /\.(jpg|jpeg|png|webp|gif)$/i.test(file.path)
-        );
-
-        const videoFiles = allFiles.filter(file =>
-          file.path.startsWith("videolar/") &&
-          /\.(mp4|webm|ogg|mov|m4v)$/i.test(file.path)
-        );
-
-        displayPhotos(photoFiles);
-        displayVideos(videoFiles);
-
-       musicStatus.textContent = "";
-      } catch (error) {
-        console.error(error);
-        showMessage(photoGallery, "Fotoğraflar yüklenemedi: " + error.message);
-        showMessage(videoGallery, "Videolar yüklenemedi: " + error.message);
-        musicStatus.textContent = error.message;
-      }
+    if (!response.ok) {
+      throw new Error("GitHub dosyaları alınamadı: " + response.status);
     }
 
-    music.addEventListener("error", () => {
-      const code = music.error ? music.error.code : "bilinmiyor";
-      musicStatus.textContent = "Ses dosyası yüklenemedi. Hata kodu: " + code;
-    });
+    const data = await response.json();
+
+    if (data.truncated) {
+      throw new Error("GitHub dosya listesi tamamlanamadı.");
+    }
+
+    const allFiles = data.tree.filter(file => file.type === "blob");
+
+    const photoFiles = allFiles.filter(file =>
+      file.path.startsWith("fotoğraflar/") &&
+      /\.(jpg|jpeg|png|webp|gif)$/i.test(file.path)
+    );
+
+    const videoFiles = allFiles.filter(file =>
+      file.path.startsWith("videolar/") &&
+      /\.(mp4|webm|ogg|mov|m4v)$/i.test(file.path)
+    );
+
+    displayPhotos(photoFiles);
+    displayVideos(videoFiles);
+  } catch (error) {
+    console.error(error);
+    showMessage(photoGallery, "Fotoğraflar yüklenemedi: " + error.message);
+    showMessage(videoGallery, "Videolar yüklenemedi: " + error.message);
+  }
+}
 
     musicButton.addEventListener("click", async () => {
       if (music.paused) {
