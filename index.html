@@ -618,17 +618,12 @@
           file.path.toLowerCase() === "muzik/arkaplan.mp3"
         );
 
-        if (musicFile) {
-          music.src = makeRawUrl(musicFile.path);
-          musicButton.disabled = false;
-          musicButton.textContent = "▶ Müziği başlat";
-          musicStatus.textContent = "";
-        } else {
-          musicButton.disabled = true;
-          musicButton.textContent = "Müzik dosyası bulunamadı";
-          musicStatus.textContent =
-            "MP3 dosyasını muzik/arkaplan.mp3 konumuna ekle.";
-        }
+       music.src = new URL("muzik/arkaplan.mp3", document.baseURI).href;
+       music.load();
+
+       musicButton.disabled = false;
+       musicButton.textContent = "▶ Müziği başlat";
+       musicStatus.textContent = "";
       } catch (error) {
         console.error(error);
         showMessage(photoGallery, "Fotoğraflar yüklenemedi: " + error.message);
