@@ -641,7 +641,6 @@ Büşra 🤍</div>
     const musicButton = document.getElementById("musicButton");
     const musicStatus = document.getElementById("musicStatus");
 
-    music.src = "https://raw.githubusercontent.com/poiisontree/Bir-Zamanlar/main/muzik/arkaplan.mp3";
     musicButton.disabled = false;
     musicButton.textContent = "▶ Müziği başlat";
 
@@ -730,6 +729,7 @@ Büşra 🤍</div>
         videoGallery.appendChild(card);
       }
     }
+
 async function loadSiteMedia() {
   try {
     const response = await fetch(
@@ -767,19 +767,31 @@ async function loadSiteMedia() {
   }
 }
 
+    let musicActionPending = false;
+
     musicButton.addEventListener("click", async () => {
-      if (music.paused) {
-        try {
+      if (musicActionPending) return;
+
+      musicActionPending = true;
+      musicButton.disabled = true;
+
+      try {
+        if (music.paused) {
           await music.play();
           musicButton.textContent = "❚❚ Müziği durdur";
           musicStatus.textContent = "";
-        } catch (error) {
+        } else {
+          music.pause();
+          musicButton.textContent = "▶ Müziği başlat";
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") {
           console.error(error);
           musicStatus.textContent = error.name + ": " + error.message;
         }
-      } else {
-        music.pause();
-        musicButton.textContent = "▶ Müziği başlat";
+      } finally {
+        musicActionPending = false;
+        musicButton.disabled = false;
       }
     });
 
